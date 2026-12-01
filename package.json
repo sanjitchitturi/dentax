@@ -1,0 +1,47 @@
+{
+  "name": "dentax",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Track dental stock by batch and location, manage purchasing, and report usage and waste.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test -w @dentax/domain && npm run test -w @dentax/server && npm run test -w @dentax/inventory",
+    "dev:web": "npm run dev -w @dentax/web",
+    "dev:server": "npm run dev -w @dentax/server",
+    "build:web": "npm run build -w @dentax/web",
+    "build:api": "node scripts/build-api.mjs",
+    "build": "npm run build:web && npm run build:api",
+    "migrate:inventory": "node --env-file-if-exists=.env.local packages/inventory/server/migrate.js",
+    "test:acceptance": "node scripts/acceptance.mjs",
+    "test:browsers": "node scripts/browser-smoke.mjs",
+    "format:check": "prettier --check --ignore-unknown --ignore-path .gitignore ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "embedded-postgres": "^19.0.0-beta.20",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.1"
+  },
+  "allowScripts": {
+    "@embedded-postgres/darwin-arm64@19.0.0-beta.20": true,
+    "@embedded-postgres/darwin-x64@19.0.0-beta.20": true,
+    "@embedded-postgres/linux-arm@19.0.0-beta.20": true,
+    "@embedded-postgres/linux-arm64@19.0.0-beta.20": true,
+    "@embedded-postgres/linux-ia32@19.0.0-beta.20": true,
+    "@embedded-postgres/linux-ppc64@19.0.0-beta.20": true,
+    "@embedded-postgres/linux-x64@19.0.0-beta.20": true,
+    "@embedded-postgres/windows-x64@19.0.0-beta.20": true,
+    "core-js@3.51.0": false,
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

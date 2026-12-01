@@ -1,0 +1,36 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Verify database, acceptance and browser workflows
+        run: |
+          npm run dev:web > "$RUNNER_TEMP/dentax-vite.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          curl --silent --show-error --fail --retry 15 --retry-connrefused --retry-delay 1 http://localhost:5173/ -o /dev/null
+          npm run test:acceptance
+          npm run test:browsers
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: dentax-test-results
+          path: test-results/

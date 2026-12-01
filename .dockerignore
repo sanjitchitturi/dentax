@@ -1,0 +1,14 @@
+.git
+node_modules
+**/node_modules
+**/dist
+coverage
+**/*.sqlite
+**/*.sqlite-wal
+**/*.sqlite-shm
+apps/server/data
+.env
+.env.*
+test-results
+.vercel
+server-bundle/dentax-handler.mjs

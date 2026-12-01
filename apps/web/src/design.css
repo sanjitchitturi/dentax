@@ -1,0 +1,61 @@
+@font-face {
+  font-family: "Inter Variable";
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --dentax-font: "Inter Variable", Inter, system-ui, sans-serif;
+  --dentax-ink: #111827;
+  --dentax-muted: #475569;
+  --dentax-blue: #075bd8;
+  --dentax-blue-dark: #0646a8;
+  --dentax-pale: #ebf3ff;
+  --dentax-border: #dbe6f5;
+  --dentax-paper: #f5f8fd;
+  --dentax-focus: #0766e7;
+}
+
+.dentax-mark {
+  flex: none;
+  display: block;
+  border-radius: 28%;
+  object-fit: contain;
+}
+.dentax-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+:root {
+  --dentax-glass: rgb(255 255 255 / 0.78);
+  --dentax-glass-line: rgb(255 255 255 / 0.84);
+  --dentax-glass-shadow: 0 8px 26px #16376120, inset 0 1px 1px #fff;
+  --dentax-glass-blur: blur(18px) saturate(150%);
+}
+
+.glass-control {
+  background: var(--dentax-glass);
+  color: var(--dentax-ink);
+  border: 1px solid var(--dentax-glass-line);
+  box-shadow: var(--dentax-glass-shadow);
+  backdrop-filter: var(--dentax-glass-blur);
+  border-radius: 999px;
+}
+
+.glass-control.dismiss {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  width: 2.75rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+}
+.glass-control:is(:hover, :focus-visible) {
+  background: #edf5ff;
+}
